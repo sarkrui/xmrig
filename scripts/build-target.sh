@@ -6,9 +6,9 @@ set -euo pipefail
 ROOT_DIR=$(cd -- "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 SOURCE_CACHE_DIR="${ROOT_DIR}/scripts/build"
 
-UV_VERSION="1.51.0"
-HWLOC_VERSION="2.12.1"
-OPENSSL_VERSION="3.0.16"
+UV_VERSION="1.53.0"
+HWLOC_VERSION="2.15.0"
+OPENSSL_VERSION="3.5.9"
 
 
 usage() {
@@ -242,7 +242,7 @@ build_hwloc() {
     local configure_args
 
     archive="${SOURCE_CACHE_DIR}/hwloc-${HWLOC_VERSION}.tar.gz"
-    download_file "https://download.open-mpi.org/release/hwloc/v2.12/hwloc-${HWLOC_VERSION}.tar.gz" "${archive}"
+    download_file "https://download.open-mpi.org/release/hwloc/v2.15/hwloc-${HWLOC_VERSION}.tar.gz" "${archive}"
     extract_archive "${archive}" "${WORK_DIR}" "hwloc-${HWLOC_VERSION}"
     src_dir="${WORK_DIR}/hwloc-${HWLOC_VERSION}"
 
